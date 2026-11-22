@@ -1,5 +1,7 @@
 package network;
 
-public class UserComputeServiceImpl {
+import network.UserComputeServiceGrpc.UserComputeServiceImplBase;
 
+public class UserComputeServiceImpl extends UserComputeServiceImplBase{
+    
 }
