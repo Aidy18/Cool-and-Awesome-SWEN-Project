@@ -28,7 +28,7 @@ public class StorageComputeEngAPIImplementation implements StorageComputeEngAPI 
     }
 
     @Override
-    public IntData read(StoreRequest storeRequest, String delimiter) {
+    public IntData read(StoreRequest storeRequest) {
         try {
             Objects.requireNonNull(storeRequest, "Storage request cannot be null");
             Source source = Objects.requireNonNull(storeRequest.getSource(), "Data source cannot be null");
@@ -55,7 +55,7 @@ public class StorageComputeEngAPIImplementation implements StorageComputeEngAPI 
                 String trimmed = line.trim();
 
                 if (!trimmed.isEmpty()) {
-                    String[] values = trimmed.split(delimiter);
+                    String[] values = trimmed.split(",");
 
                     for (String value : values) {
                         String trimmedValue = value.trim();

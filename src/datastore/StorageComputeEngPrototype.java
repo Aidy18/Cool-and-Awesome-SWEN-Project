@@ -39,7 +39,7 @@ public class StorageComputeEngPrototype {
         String delimiter = ",";
 
         // 2. read the data from source
-        IntData data = api.read(storageRequest, delimiter);
+        IntData data = api.read(storageRequest);
 
         System.out.println("Data read: " + data);
 

@@ -59,7 +59,7 @@ final class NetworkingLogicCore {
             };
 
             // Read the inputs
-            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest, delimiter),
+            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest),
                     "Input data cannot be read");
 
             List<Integer> values = Objects.requireNonNull(data.getInts(), "Input values cannot be null");

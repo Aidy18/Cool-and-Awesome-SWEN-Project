@@ -51,7 +51,7 @@ public class TestUserComputeEngAPI {
         when(mockData.getInts()).thenReturn(Arrays.asList(25));
         when(mockData.getIntAt(Mockito.anyInt())).thenReturn(25);
 
-        when(mockStoreAPI.read(any(StoreRequest.class), any(String.class))).thenReturn(mockData);
+        when(mockStoreAPI.read(any(StoreRequest.class))).thenReturn(mockData);
         when(mockStoreAPI.write(any(StoreRequest.class), any(String.class), any(ComputationResult.class)))
                 .thenReturn(true);
 
@@ -72,7 +72,7 @@ public class TestUserComputeEngAPI {
         Assertions.assertNotNull(response);
         assertEquals(response.getGPF(), 5);
 
-        verify(mockStoreAPI).read(any(StoreRequest.class), any(String.class));
+        verify(mockStoreAPI).read(any(StoreRequest.class));
         verify(mockCompAPI).computeResult(any(ComputationRequest.class));
         verify(mockStoreAPI).write(any(StoreRequest.class), any(String.class), eq(computationResult));
     }

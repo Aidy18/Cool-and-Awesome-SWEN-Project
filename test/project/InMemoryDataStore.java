@@ -12,7 +12,7 @@ import datastore.IntData;
 public class InMemoryDataStore implements StorageComputeEngAPI {
 
     @Override
-    public IntData read(StoreRequest request, String delimiter) {
+    public IntData read(StoreRequest request) {
         // Test to read some input
         TestSource source = (TestSource) request.getSource();
         List<Integer> input = source.getInput();

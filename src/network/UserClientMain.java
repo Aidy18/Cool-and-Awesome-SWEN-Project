@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
 import io.grpc.StatusRuntimeException;
 import network.UserCompute.ComputeResponse;
 
@@ -19,7 +22,6 @@ public class UserClientMain {
     }
 
     public static void main(String[] args) {
-
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.println("       GREATEST PRIME FACTOR COMPUTE ENGINE");
             System.out.println("       Version 1.0");
@@ -42,7 +44,7 @@ public class UserClientMain {
 
             System.out.println();
             System.out.println("Submitting computation request...");
-            System.out.println("Number of integers: " + numbers.size());
+            System.out.println("Number of integers to process: " + numbers.size());
 
             try (GrpcClient client = new GrpcClient(SERVER_HOST, SERVER_PORT)) {
                 ComputeResponse response = client.compute(numbers);
@@ -97,16 +99,11 @@ public class UserClientMain {
         String choice = scanner.nextLine().trim();
 
         if (choice.equals("1")) {
+            Path inputPath = selectInputFile();
 
-            System.out.print("Enter input file path: ");
-
-            String fileName = scanner.nextLine().trim();
-
-            if (fileName.isBlank()) {
-                throw new IllegalArgumentException("Input file path cannot be blank");
+            if (inputPath == null) {
+                return null;
             }
-
-            Path inputPath = Path.of(fileName);
 
             if (!Files.isRegularFile(inputPath) || !Files.isReadable(inputPath)) {
                 throw new IllegalArgumentException("Input file does not exist or cannot be read");
@@ -198,6 +195,25 @@ public class UserClientMain {
         String output = results.stream().map(String::valueOf).collect(Collectors.joining(delimiter));
 
         Files.writeString(outputPath, output + System.lineSeparator());
+    }
+
+    private static Path selectInputFile() {
+
+        JFileChooser fileChooser = new JFileChooser();
+
+        fileChooser.setDialogTitle("Select Input File");
+
+        // Restrict selection to text files, only
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Text Files (*.txt)", "txt");
+        fileChooser.setFileFilter(filter);
+
+        int result = fileChooser.showOpenDialog(null);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            return fileChooser.getSelectedFile().toPath();
+        } else {
+            return null;
+        }
     }
 
     private static void displayResults(List<String> numbers, List<Integer> results) {

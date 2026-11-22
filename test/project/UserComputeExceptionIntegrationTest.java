@@ -22,7 +22,7 @@ public class UserComputeExceptionIntegrationTest {
         String msg = "Storage failure detected";
         StorageComputeEngAPI failedStorage = new StorageComputeEngAPI() {
             @Override
-            public IntData read(StoreRequest request, String delimiter) {
+            public IntData read(StoreRequest request) {
                 throw new IllegalStateException(msg);
             }
 

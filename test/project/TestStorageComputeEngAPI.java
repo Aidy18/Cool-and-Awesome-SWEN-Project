@@ -40,7 +40,7 @@ public class TestStorageComputeEngAPI {
         when(request.getSource()).thenReturn(source);
 
         String delimiter = ",";
-        IntData result = storageAPI.read(request, delimiter);
+        IntData result = storageAPI.read(request);
 
         Assertions.assertEquals(result.getIntAt(0), 25);
     }

@@ -5,7 +5,7 @@ import compute.eng.ComputationResult;
 
 @ProcessAPI
 public interface StorageComputeEngAPI {
-    IntData read(StoreRequest storeRequest, String delimiter);
+    IntData read(StoreRequest storeRequest);
 
     boolean write(StoreRequest storeRequest, String delimiter, ComputationResult result);
 }
