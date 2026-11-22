@@ -70,7 +70,7 @@ public class UserClientMain {
                 System.out.println("Results saved to: " + outputPath);
                 System.out.println("Numbers processed: " + results.size());
 
-                // displayResults(numbers, results);
+                displayResults(numbers, results);
             }
 
         } catch (InterruptedException exception) {
@@ -198,5 +198,14 @@ public class UserClientMain {
         String output = results.stream().map(String::valueOf).collect(Collectors.joining(delimiter));
 
         Files.writeString(outputPath, output + System.lineSeparator());
+    }
+
+    private static void displayResults(List<String> numbers, List<Integer> results) {
+        System.out.println();
+        System.out.println("Results:");
+
+        for (int i = 0; i < numbers.size(); i++) {
+            System.out.println(numbers.get(i) + " => " + (results.get(i)));
+        }
     }
 }
