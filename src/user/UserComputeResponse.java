@@ -21,6 +21,9 @@ public class UserComputeResponse {
     }
     
     public Integer getGPF() {
+        if(!success || results == null || results.isEmpty()) {
+            return null;
+        }
         return results.get(results.size() -1);
     }
 
