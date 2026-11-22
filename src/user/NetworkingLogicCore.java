@@ -50,7 +50,7 @@ final class NetworkingLogicCore {
             };
 
             // Read the inputs
-            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest), "Input data cannot be read");
+            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest, request.getDelimiter()), "Input data cannot be read");
 
             List<Integer> values = Objects.requireNonNull(data.getInts(), "Input values cannot be null");
 
@@ -99,7 +99,7 @@ final class NetworkingLogicCore {
 
             for (ComputationResult result : results) {
 
-                boolean writeSuccessful = storageAPI.write(storageRequest, result);
+                boolean writeSuccessful = storageAPI.write(storageRequest, request.getDelimiter(), result);
 
                 if (!writeSuccessful) {
                     throw new IllegalStateException("Write operation failed");

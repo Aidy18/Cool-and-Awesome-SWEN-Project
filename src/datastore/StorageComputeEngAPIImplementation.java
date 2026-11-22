@@ -28,7 +28,7 @@ public class StorageComputeEngAPIImplementation implements StorageComputeEngAPI 
     }
 
     @Override
-    public IntData read(StoreRequest storeRequest) {
+    public IntData read(StoreRequest storeRequest, String delimiter) {
         try {
             Objects.requireNonNull(storeRequest, "Storage request cannot be null");
             Source source = Objects.requireNonNull(storeRequest.getSource(), "Data source cannot be null");
@@ -55,8 +55,7 @@ public class StorageComputeEngAPIImplementation implements StorageComputeEngAPI 
                 String trimmed = line.trim();
 
                 if (!trimmed.isEmpty()) {
-                    // Handling the default delimiter only for now
-                    String[] values = trimmed.split(",");
+                    String[] values = trimmed.split(delimiter);
 
                     for (String value : values) {
                         String trimmedValue = value.trim();
@@ -97,7 +96,7 @@ public class StorageComputeEngAPIImplementation implements StorageComputeEngAPI 
     }
 
     @Override
-    public boolean write(StoreRequest storeRequest, ComputationResult result) {
+    public boolean write(StoreRequest storeRequest, String delimiter, ComputationResult result) {
         try {
             Objects.requireNonNull(storeRequest, "Storage request cannot be null");
             Objects.requireNonNull(result, "Computation result cannot be null");
@@ -137,7 +136,7 @@ public class StorageComputeEngAPIImplementation implements StorageComputeEngAPI 
 
                 parsedResults.add(parsedResult);
 
-                String output = String.join(",", parsedResults);
+                String output = String.join(delimiter, parsedResults);
                 Files.writeString(outputPath, output);
                 
                 // If the write succeeded, we can update

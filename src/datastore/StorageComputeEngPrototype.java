@@ -35,9 +35,11 @@ public class StorageComputeEngPrototype {
                 return destination;
             }
         };
+        
+        String delimiter = ",";
 
         // 2. read the data from source
-        IntData data = api.read(storageRequest);
+        IntData data = api.read(storageRequest, delimiter);
 
         System.out.println("Data read: " + data);
 
@@ -50,7 +52,7 @@ public class StorageComputeEngPrototype {
         };
 
         // 3. write out the data to destination, then output
-        api.write(storageRequest, result);
+        api.write(storageRequest, delimiter, result);
         System.out.println("Data written: " + result);
     }
 }

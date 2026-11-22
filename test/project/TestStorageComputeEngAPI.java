@@ -38,8 +38,9 @@ public class TestStorageComputeEngAPI {
 
         StoreRequest request = Mockito.mock(StoreRequest.class);
         when(request.getSource()).thenReturn(source);
-
-        IntData result = storageAPI.read(request);
+        
+        String delimiter = ",";
+        IntData result = storageAPI.read(request, delimiter);
 
         Assertions.assertEquals(result.getIntAt(0), 25);
     }
@@ -59,8 +60,9 @@ public class TestStorageComputeEngAPI {
 
         ComputationResult result = Mockito.mock(ComputationResult.class);
         when(result.getGreatestPrimeFactor()).thenReturn(5);
-
-        storageAPI.write(request, result);
+        
+        String delimiter = ",";
+        storageAPI.write(request, delimiter, result);
 
         Assertions.assertEquals("5", Files.readString(outputFile));
     }

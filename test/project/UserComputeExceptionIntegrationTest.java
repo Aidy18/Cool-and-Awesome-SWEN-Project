@@ -22,12 +22,12 @@ public class UserComputeExceptionIntegrationTest {
         String msg = "Storage failure detected";
         StorageComputeEngAPI failedStorage = new StorageComputeEngAPI() {
             @Override
-            public IntData read(StoreRequest request) {
+            public IntData read(StoreRequest request, String delimiter) {
                 throw new IllegalStateException(msg);
             }
 
             @Override
-            public boolean write(StoreRequest request, ComputationResult result) {
+            public boolean write(StoreRequest request, String delimiter, ComputationResult result) {
                 return true;
                 // We don't care about writing for this test
             }
