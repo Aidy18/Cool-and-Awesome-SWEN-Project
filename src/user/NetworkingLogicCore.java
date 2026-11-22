@@ -29,12 +29,11 @@ final class NetworkingLogicCore {
         try {
             Objects.requireNonNull(request, "Request cannot be null");
             String delimiter;
-            if(request.useDefaultDelimiter()) {
+            if (request.useDefaultDelimiter()) {
                 delimiter = ",";
-            }
-            else {
+            } else {
                 delimiter = Objects.requireNonNull(request.getDelimiter());
-                if(request.getDelimiter().length() < 0 || request.getDelimiter().length() > 1) {
+                if (request.getDelimiter().length() < 0 || request.getDelimiter().length() > 1) {
                     throw new IllegalArgumentException("Delimiter must be a single character");
                 }
             }
@@ -60,7 +59,8 @@ final class NetworkingLogicCore {
             };
 
             // Read the inputs
-            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest, delimiter), "Input data cannot be read");
+            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest, delimiter),
+                    "Input data cannot be read");
 
             List<Integer> values = Objects.requireNonNull(data.getInts(), "Input values cannot be null");
 

@@ -52,7 +52,8 @@ public class TestUserComputeEngAPI {
         when(mockData.getIntAt(Mockito.anyInt())).thenReturn(25);
 
         when(mockStoreAPI.read(any(StoreRequest.class), any(String.class))).thenReturn(mockData);
-        when(mockStoreAPI.write(any(StoreRequest.class), any(String.class), any(ComputationResult.class))).thenReturn(true);
+        when(mockStoreAPI.write(any(StoreRequest.class), any(String.class), any(ComputationResult.class)))
+                .thenReturn(true);
 
         // Configure the computation API to return true.
         ComputationResult computationResult = Mockito.mock(ComputationResult.class);

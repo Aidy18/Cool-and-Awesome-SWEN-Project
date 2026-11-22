@@ -38,7 +38,7 @@ public class TestStorageComputeEngAPI {
 
         StoreRequest request = Mockito.mock(StoreRequest.class);
         when(request.getSource()).thenReturn(source);
-        
+
         String delimiter = ",";
         IntData result = storageAPI.read(request, delimiter);
 
@@ -60,7 +60,7 @@ public class TestStorageComputeEngAPI {
 
         ComputationResult result = Mockito.mock(ComputationResult.class);
         when(result.getGreatestPrimeFactor()).thenReturn(5);
-        
+
         String delimiter = ",";
         storageAPI.write(request, delimiter, result);
 
