@@ -28,6 +28,16 @@ final class NetworkingLogicCore {
 
         try {
             Objects.requireNonNull(request, "Request cannot be null");
+            String delimiter;
+            if(request.useDefaultDelimiter()) {
+                delimiter = ",";
+            }
+            else {
+                delimiter = Objects.requireNonNull(request.getDelimiter());
+                if(request.getDelimiter().length() < 0 || request.getDelimiter().length() > 1) {
+                    throw new IllegalArgumentException("Delimiter must be a single character");
+                }
+            }
 
             Source source = Objects.requireNonNull(request.getSource(), "Source cannot be null");
 
@@ -50,7 +60,7 @@ final class NetworkingLogicCore {
             };
 
             // Read the inputs
-            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest, request.getDelimiter()), "Input data cannot be read");
+            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest, delimiter), "Input data cannot be read");
 
             List<Integer> values = Objects.requireNonNull(data.getInts(), "Input values cannot be null");
 
@@ -99,7 +109,7 @@ final class NetworkingLogicCore {
 
             for (ComputationResult result : results) {
 
-                boolean writeSuccessful = storageAPI.write(storageRequest, request.getDelimiter(), result);
+                boolean writeSuccessful = storageAPI.write(storageRequest, delimiter, result);
 
                 if (!writeSuccessful) {
                     throw new IllegalStateException("Write operation failed");
