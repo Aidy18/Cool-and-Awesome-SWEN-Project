@@ -105,7 +105,7 @@ final class NetworkingLogicCore {
             }
 
             // Write the results in order
-            Integer lastResult = -1;
+            List<Integer> intResults = new ArrayList<>();
 
             for (ComputationResult result : results) {
 
@@ -114,12 +114,12 @@ final class NetworkingLogicCore {
                 if (!writeSuccessful) {
                     throw new IllegalStateException("Write operation failed");
                 }
-
-                lastResult = result.getGreatestPrimeFactor();
+                intResults.add(result.getGreatestPrimeFactor());
             }
+            
             // indicate the operation succeeded
             String msg = "Computation success";
-            return new UserComputeResponse(lastResult, msg);
+            return new UserComputeResponse(intResults, msg);
 
         } catch (InterruptedException exception) {
 

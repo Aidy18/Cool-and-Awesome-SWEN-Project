@@ -21,7 +21,9 @@ public class GrpcServer {
         }
 
         server = Grpc.newServerBuilderForPort(port, InsecureServerCredentials.create())
-                .addService(new UserComputeServiceImpl()).addService(ProtoReflectionService.newInstance()).build();
+                .addService(new UserComputeServiceImpl(api))
+                .addService(ProtoReflectionService.newInstance())
+                .build();
     }
 
     public void start() throws IOException {
