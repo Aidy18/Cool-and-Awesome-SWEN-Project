@@ -33,7 +33,7 @@ public class UserClientMain {
                 return;
             }
 
-            Path outputPath = getOutputPath(scanner);
+            Path outputPath = getOutputPath();
 
             if (outputPath == null) {
                 System.out.println("Output cancelled.");
@@ -122,7 +122,6 @@ public class UserClientMain {
             return parseNumbers(input);
 
         } else {
-
             throw new IllegalArgumentException("Invalid input selection");
         }
     }
@@ -154,18 +153,24 @@ public class UserClientMain {
         return numbers;
     }
 
-    private static Path getOutputPath(Scanner scanner) {
+    private static Path getOutputPath() {
+        JFileChooser fileChooser = new JFileChooser();
 
-        System.out.println();
-        System.out.print("Enter output file path: ");
+        fileChooser.setDialogTitle("Choose Output Destination");
+        
+        // Default filename
+        fileChooser.setSelectedFile(new java.io.File("results.txt"));
 
-        String fileName = scanner.nextLine().trim();
+        int result = fileChooser.showSaveDialog(null);
 
-        if (fileName.isBlank()) {
-            throw new IllegalArgumentException("Output file path cannot be blank");
+        if (result == JFileChooser.APPROVE_OPTION) {
+            return fileChooser.getSelectedFile()
+                    .toPath()
+                    .toAbsolutePath()
+                    .normalize();
+        } else {
+            return null;
         }
-
-        return Path.of(fileName).toAbsolutePath().normalize();
     }
 
     private static String getDelimiter(Scanner scanner) {
@@ -221,7 +226,14 @@ public class UserClientMain {
         System.out.println("Results:");
 
         for (int i = 0; i < numbers.size(); i++) {
-            System.out.println(numbers.get(i) + " => " + (results.get(i)));
+            String parsedResult;
+            if(results.get(i) < 0) {
+                parsedResult = "none";
+            }
+            else {
+                parsedResult = results.get(i).toString();
+            }
+            System.out.println(numbers.get(i) + " => " + (parsedResult));
         }
     }
 }
