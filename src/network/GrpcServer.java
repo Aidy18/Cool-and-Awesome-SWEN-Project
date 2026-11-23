@@ -12,6 +12,7 @@ import user.UserComputeEngAPI;
 
 public class GrpcServer {
     private final Server server;
+    public static final int DEFAULT_PORT = 50051;
 
     public GrpcServer(int port, UserComputeEngAPI api) {
         Objects.requireNonNull(api, "UserComputeEng API cannot be null");
@@ -26,8 +27,9 @@ public class GrpcServer {
                 .build();
     }
 
-    public void start() throws IOException {
+    public GrpcServer start() throws IOException {
         server.start();
+        return this;
     }
 
     public int getPort() {
