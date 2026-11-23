@@ -151,7 +151,7 @@ public final class StorageComputeGrpcAPI implements StorageComputeEngAPI, AutoCl
             }
 
             StorageWriteResponse response = stub.write(StorageWriteRequest.newBuilder().setDestination(identifier)
-                    .setGpf(result.getGreatestPrimeFactor()).build());
+                    .setGpf(result.getGreatestPrimeFactor()).setDelimiter(delimiter).build());
 
             if (!response.getIsSuccess()) {
                 System.err.println("Storage write failed: " + response.getMessage());

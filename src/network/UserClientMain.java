@@ -46,36 +46,10 @@ public class UserClientMain {
             System.out.println("Submitting computation request...");
             System.out.println("Number of integers to process: " + numbers.size());
 
-            try (GrpcClient client = new GrpcClient(SERVER_HOST, SERVER_PORT)) {
-                ComputeResponse response = client.compute(numbers);
-
-                if (!response.getIsSuccess()) {
-                    System.out.println();
-                    System.out.println("COMPUTATION FAILED");
-
-                    System.out.println(response.getMsg());
-                    return;
-                }
-
-                List<Integer> results = response.getResultsList();
-
-                if (results.size() != numbers.size()) {
-                    System.out.println("COMPUTATION FAILED: Result count does not " + "match input count.");
-                    return;
-                }
-
-                writeResults(outputPath, results, delimiter);
-
-                System.out.println();
-                System.out.println("     COMPUTATION COMPLETE");
-                System.out.println("Status: SUCCESS");
-                System.out.println("Results saved to: " + outputPath);
-                System.out.println("Numbers processed: " + results.size());
-
-                displayResults(numbers, results);
-            }
+            processRequest(numbers, outputPath, delimiter);
 
         } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
             System.out.println();
             System.out.println("ERROR: " + exception.getMessage());
         } catch (StatusRuntimeException exception) {
@@ -86,6 +60,38 @@ public class UserClientMain {
         } catch (IOException | IllegalArgumentException exception) {
             System.out.println();
             System.out.println("ERROR: " + exception.getMessage());
+        }
+    }
+
+    private static void processRequest(List<String> numbers, Path outputPath, String delimiter)
+            throws IOException, InterruptedException {
+        try (GrpcClient client = new GrpcClient(SERVER_HOST, SERVER_PORT)) {
+            ComputeResponse response = client.compute(numbers);
+
+            if (!response.getIsSuccess()) {
+                System.out.println();
+                System.out.println("COMPUTATION FAILED");
+
+                System.out.println(response.getMsg());
+                return;
+            }
+
+            List<Integer> results = response.getResultsList();
+
+            if (results.size() != numbers.size()) {
+                System.out.println("COMPUTATION FAILED: Result count does not " + "match input count.");
+                return;
+            }
+
+            writeResults(outputPath, results, delimiter);
+
+            System.out.println();
+            System.out.println("     COMPUTATION COMPLETE");
+            System.out.println("Status: SUCCESS");
+            System.out.println("Results saved to: " + outputPath);
+            System.out.println("Numbers processed: " + results.size());
+
+            displayResults(numbers, results);
         }
     }
 
@@ -157,17 +163,14 @@ public class UserClientMain {
         JFileChooser fileChooser = new JFileChooser();
 
         fileChooser.setDialogTitle("Choose Output Destination");
-        
+
         // Default filename
         fileChooser.setSelectedFile(new java.io.File("results.txt"));
 
         int result = fileChooser.showSaveDialog(null);
 
         if (result == JFileChooser.APPROVE_OPTION) {
-            return fileChooser.getSelectedFile()
-                    .toPath()
-                    .toAbsolutePath()
-                    .normalize();
+            return fileChooser.getSelectedFile().toPath().toAbsolutePath().normalize();
         } else {
             return null;
         }
@@ -227,10 +230,9 @@ public class UserClientMain {
 
         for (int i = 0; i < numbers.size(); i++) {
             String parsedResult;
-            if(results.get(i) < 0) {
+            if (results.get(i) < 0) {
                 parsedResult = "none";
-            }
-            else {
+            } else {
                 parsedResult = results.get(i).toString();
             }
             System.out.println(numbers.get(i) + " => " + (parsedResult));
