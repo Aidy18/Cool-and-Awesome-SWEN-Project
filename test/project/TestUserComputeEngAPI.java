@@ -43,6 +43,7 @@ public class TestUserComputeEngAPI {
 
         when(request.getSource()).thenReturn(source);
         when(request.getDestination()).thenReturn(destination);
+        when(request.getDelimiter()).thenReturn(",");
 
         // Configure the storage API to return input data.
         IntData mockData = Mockito.mock(IntData.class);
@@ -51,7 +52,8 @@ public class TestUserComputeEngAPI {
         when(mockData.getIntAt(Mockito.anyInt())).thenReturn(25);
 
         when(mockStoreAPI.read(any(StoreRequest.class))).thenReturn(mockData);
-        when(mockStoreAPI.write(any(StoreRequest.class), any(ComputationResult.class))).thenReturn(true);
+        when(mockStoreAPI.write(any(StoreRequest.class), any(String.class), any(ComputationResult.class)))
+                .thenReturn(true);
 
         // Configure the computation API to return true.
         ComputationResult computationResult = Mockito.mock(ComputationResult.class);
@@ -72,6 +74,6 @@ public class TestUserComputeEngAPI {
 
         verify(mockStoreAPI).read(any(StoreRequest.class));
         verify(mockCompAPI).computeResult(any(ComputationRequest.class));
-        verify(mockStoreAPI).write(any(StoreRequest.class), eq(computationResult));
+        verify(mockStoreAPI).write(any(StoreRequest.class), any(String.class), eq(computationResult));
     }
 }

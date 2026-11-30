@@ -27,7 +27,7 @@ public class UserComputeExceptionIntegrationTest {
             }
 
             @Override
-            public boolean write(StoreRequest request, ComputationResult result) {
+            public boolean write(StoreRequest request, String delimiter, ComputationResult result) {
                 return true;
                 // We don't care about writing for this test
             }
