@@ -29,11 +29,10 @@ public class ServerMain {
 
         // Connect to the separate storage process.
         try (StorageComputeGrpcAPI storageAPI =
-                new StorageComputeGrpcAPI(
-                        storageHost, storagePort)) {
+                new StorageComputeGrpcAPI(storageHost, storagePort)) {
 
-           ComputationAPI computeAPI = new ComputationAPIImplementation(storageAPI);
-           UserComputeEngAPI userComputeAPI = new WorkHandler(storageAPI, computeAPI);
+            ComputationAPI computeAPI = new ComputationAPIImplementation(storageAPI);
+            UserComputeEngAPI userComputeAPI = new WorkHandler(storageAPI, computeAPI);
 
             GrpcServer server = new GrpcServer(computePort, userComputeAPI).start();
 
@@ -45,13 +44,9 @@ public class ServerMain {
                 }
             }));
 
-            System.out.println(
-                    "Compute server listening on port "
-                            + server.getPort());
+            System.out.println("Compute server listening on port "+ server.getPort());
 
-            System.out.println(
-                    "Connected to storage server at "
-                            + storageHost + ":" + storagePort);
+            System.out.println("Connected to storage server at "+ storageHost + ":" + storagePort);
 
             server.awaitTermination();
         }
