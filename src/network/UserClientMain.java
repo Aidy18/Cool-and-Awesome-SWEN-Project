@@ -14,6 +14,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import io.grpc.StatusRuntimeException;
 import network.UserCompute.ComputeResponse;
 
+// Client main method
 public class UserClientMain {
     private static final String SERVER_HOST = "localhost";
     private static final int SERVER_PORT = 50051;
@@ -164,7 +165,7 @@ public class UserClientMain {
 
         fileChooser.setDialogTitle("Choose Output Destination");
 
-        // Default filename
+        // Default output filename, will get overwritten
         fileChooser.setSelectedFile(new java.io.File("results.txt"));
 
         int result = fileChooser.showSaveDialog(null);
@@ -177,7 +178,6 @@ public class UserClientMain {
     }
 
     private static String getDelimiter(Scanner scanner) {
-
         System.out.println();
         System.out.println("Enter output delimiter.");
         System.out.println("Press Enter to use the default comma.");
@@ -193,7 +193,6 @@ public class UserClientMain {
     }
 
     private static void writeResults(Path outputPath, List<Integer> results, String delimiter) throws IOException {
-
         Path parent = outputPath.getParent();
 
         if (parent != null && !Files.isDirectory(parent)) {
@@ -206,7 +205,7 @@ public class UserClientMain {
     }
 
     private static Path selectInputFile() {
-
+        // Use file directory to allow user to choose
         JFileChooser fileChooser = new JFileChooser();
 
         fileChooser.setDialogTitle("Select Input File");

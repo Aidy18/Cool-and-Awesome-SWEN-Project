@@ -35,7 +35,7 @@ public class StorageComputeEngPrototype {
                 return destination;
             }
         };
-        
+
         String delimiter = ",";
 
         // 2. read the data from source

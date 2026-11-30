@@ -42,21 +42,15 @@ public final class UserComputeServiceImpl extends UserComputeServiceImplBase {
             // Validate every integer before creating the input file
             for (String number : numbers) {
                 if (number == null || number.isBlank()) {
-                    responseObserver.onError(
-                            Status.INVALID_ARGUMENT
-                            .withDescription("Input contains an empty integer")
-                            .asRuntimeException()
-                            );
+                    responseObserver.onError(Status.INVALID_ARGUMENT.withDescription("Input contains an empty integer")
+                            .asRuntimeException());
                     return;
                 }
                 try {
                     Integer.parseInt(number);
-                } catch(NumberFormatException e) {
-                    responseObserver.onError(
-                            Status.INVALID_ARGUMENT
-                            .withDescription("Input contains an invalid integer")
-                            .asRuntimeException()
-                            );
+                } catch (NumberFormatException e) {
+                    responseObserver.onError(Status.INVALID_ARGUMENT
+                            .withDescription("Input contains an invalid integer").asRuntimeException());
                     return;
                 }
             }

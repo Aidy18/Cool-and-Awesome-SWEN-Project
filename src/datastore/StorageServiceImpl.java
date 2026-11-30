@@ -156,29 +156,4 @@ public final class StorageServiceImpl extends StorageServiceImplBase {
             responseObserver.onCompleted();
         }
     }
-
-    public void cleanup() {
-        System.out.println("Cleaning up storage files...");
-
-        uploadedFiles.forEach((identifier, path) -> {
-            try {
-                Files.deleteIfExists(path);
-            } catch (IOException exception) {
-                System.err.println("Failed to delete uploaded file: " + path);
-            }
-        });
-
-        outputFiles.forEach((identifier, path) -> {
-            try {
-                Files.deleteIfExists(path);
-            } catch (IOException exception) {
-                System.err.println("Failed to delete output file: " + path);
-            }
-        });
-
-        uploadedFiles.clear();
-        outputFiles.clear();
-
-        System.out.println("Storage cleanup complete.");
-    }
 }

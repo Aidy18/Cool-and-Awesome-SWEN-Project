@@ -16,15 +16,13 @@ public class GrpcServer {
 
     public GrpcServer(int port, UserComputeEngAPI api) {
         Objects.requireNonNull(api, "UserComputeEng API cannot be null");
-        
-        if(port < 0 || port > 65535) {
+
+        if (port < 0 || port > 65535) {
             throw new IllegalArgumentException("Invalid port: " + port);
         }
 
         server = Grpc.newServerBuilderForPort(port, InsecureServerCredentials.create())
-                .addService(new UserComputeServiceImpl(api))
-                .addService(ProtoReflectionService.newInstance())
-                .build();
+                .addService(new UserComputeServiceImpl(api)).addService(ProtoReflectionService.newInstance()).build();
     }
 
     public GrpcServer start() throws IOException {
@@ -42,7 +40,7 @@ public class GrpcServer {
             server.shutdownNow();
         }
     }
-    
+
     public void awaitTermination() throws InterruptedException {
         server.awaitTermination();
     }

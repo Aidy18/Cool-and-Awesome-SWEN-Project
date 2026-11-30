@@ -25,17 +25,6 @@ public class StorageServerMain {
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("Shutting down storage server...");
             server.shutdown();
-
-            try {
-                if (!server.awaitTermination(5, TimeUnit.SECONDS)) {
-                    server.shutdownNow();
-                }
-            } catch (InterruptedException exception) {
-                server.shutdownNow();
-                Thread.currentThread().interrupt();
-            }
-            storageService.cleanup();
-            System.out.println("Storage server has stopped");
         }));
 
         System.out.println("Storage server listening on port " + port);
