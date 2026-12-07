@@ -35,7 +35,7 @@ public class InMemoryDataStore implements StorageComputeEngAPI {
     }
 
     @Override
-    public boolean write(StoreRequest request, ComputationResult result) {
+    public boolean write(StoreRequest request, String delimiter, ComputationResult result) {
         // Quick test to write some output
         TestDestination destination = (TestDestination) request.getDestination();
 

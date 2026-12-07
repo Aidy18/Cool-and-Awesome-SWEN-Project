@@ -1,0 +1,38 @@
+package network;
+
+service StorageService {
+	rpc Read (StorageReadRequest) returns (StorageReadResponse);
+	rpc Write (StorageWriteRequest) returns (StorageWriteResponse);
+	rpc Upload (StorageUploadRequest) returns (StorageUploadResponse);
+}
+
+message StorageReadRequest {
+	optional string source = 1;
+}
+
+message StorageReadResponse {
+	optional bool isSuccess = 1;
+	repeated string ints = 2;
+	optional string message = 3;
+}
+
+message StorageWriteRequest {
+	optional string destination = 1;
+	optional string delimiter = 2;
+	optional int32 gpf = 3;
+}
+
+message StorageWriteResponse {
+	optional bool isSuccess = 1;
+	optional string message = 2;
+}
+
+message StorageUploadRequest {
+	repeated string ints = 1;
+}
+
+message StorageUploadResponse {
+	optional bool isSuccess = 1;
+	optional string source = 2;
+	optional string message = 3;
+}

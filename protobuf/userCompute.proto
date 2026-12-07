@@ -1,0 +1,15 @@
+package network;
+
+service UserComputeService {
+	rpc Compute (ComputeRequest) returns (ComputeResponse);
+}
+
+message ComputeRequest {
+	repeated string ints = 1;
+}
+
+message ComputeResponse {
+	optional bool isSuccess = 1;
+	repeated int32 results = 2;
+	optional string msg = 3;
+}

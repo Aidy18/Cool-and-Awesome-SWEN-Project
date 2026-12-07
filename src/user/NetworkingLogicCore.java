@@ -28,6 +28,15 @@ final class NetworkingLogicCore {
 
         try {
             Objects.requireNonNull(request, "Request cannot be null");
+            String delimiter;
+            if (request.useDefaultDelimiter()) {
+                delimiter = ",";
+            } else {
+                delimiter = Objects.requireNonNull(request.getDelimiter());
+                if (request.getDelimiter().length() < 0 || request.getDelimiter().length() > 1) {
+                    throw new IllegalArgumentException("Delimiter must be a single character");
+                }
+            }
 
             Source source = Objects.requireNonNull(request.getSource(), "Source cannot be null");
 
@@ -50,7 +59,8 @@ final class NetworkingLogicCore {
             };
 
             // Read the inputs
-            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest), "Input data cannot be read");
+            IntData data = Objects.requireNonNull(storageAPI.read(storageRequest),
+                    "Input data cannot be read");
 
             List<Integer> values = Objects.requireNonNull(data.getInts(), "Input values cannot be null");
 
@@ -95,21 +105,21 @@ final class NetworkingLogicCore {
             }
 
             // Write the results in order
-            Integer lastResult = -1;
+            List<Integer> intResults = new ArrayList<>();
 
             for (ComputationResult result : results) {
 
-                boolean writeSuccessful = storageAPI.write(storageRequest, result);
+                boolean writeSuccessful = storageAPI.write(storageRequest, delimiter, result);
 
                 if (!writeSuccessful) {
                     throw new IllegalStateException("Write operation failed");
                 }
-
-                lastResult = result.getGreatestPrimeFactor();
+                intResults.add(result.getGreatestPrimeFactor());
             }
+            
             // indicate the operation succeeded
             String msg = "Computation success";
-            return new UserComputeResponse(lastResult, msg);
+            return new UserComputeResponse(intResults, msg);
 
         } catch (InterruptedException exception) {
 
